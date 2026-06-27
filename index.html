@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Todo Dashboard</title>
+</head>
+<body>
+
+    <h1>My Tasks</h1>
+
+    <a href="/add">Add Task</a> |
+    <a href="/logout">Logout</a>
+
+    <hr>
+
+    {% if tasks %}
+        {% for task in tasks %}
+            <div style="margin-bottom:20px;">
+
+                {% if task.completed %}
+                    <h3><s>{{ task.title }}</s></h3>
+                {% else %}
+                    <h3>{{ task.title }}</h3>
+                {% endif %}
+
+                <p>
+                    Deadline:
+                    {{ task.deadline }}
+                </p>
+
+                <a href="/complete/{{ task.id }}">
+                    {% if task.completed %}
+                        Mark Incomplete
+                    {% else %}
+                        Mark Complete
+                    {% endif %}
+                </a>
+
+                |
+
+                <a href="/edit/{{ task.id }}">Edit</a>
+
+                |
+
+                <a href="/delete/{{ task.id }}">Delete</a>
+
+            </div>
+
+            <hr>
+        {% endfor %}
+    {% else %}
+        <h3>No tasks available.</h3>
+    {% endif %}
+
+</body>
+</html>
